@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hisaab Saathi · हिसाब साथी — credit ledger on WhatsApp (concept demo)</title>
+<meta name="description" content="Hisaab Saathi: a WhatsApp-style credit (udhaar) ledger for kirana owners in Purvanchal, in Hindi, Bhojpuri, Awadhi, Urdu and English. Concept demo for Vyapar Sahayak × Jagriti, Case Union 4.0.">
+<meta name="theme-color" content="#9E1B22">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="cover">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">₹</span>
+      <div>
+        <h1 class="brand-name"><span lang="hi">हिसाब साथी</span><span class="brand-latin">Hisaab Saathi</span></h1>
+        <p class="brand-tag" id="tagline"></p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch" role="radiogroup" aria-label="Language / भाषा" id="langSwitch"></div>
+      <button class="ghost" id="aboutBtn" type="button"></button>
+      <button class="ghost" id="resetBtn" type="button"></button>
+    </div>
+  </header>
+
+  <nav class="tour" aria-label="Demo steps" id="tour"></nav>
+  <div class="try" id="tryRow"></div>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-pane="shop" id="tab-shop"></button>
+    <button role="tab" data-pane="khata" id="tab-khata"></button>
+    <button role="tab" data-pane="cust" id="tab-cust"></button>
+  </div>
+
+  <main class="board" id="board">
+    <!-- Shopkeeper phone -->
+    <section class="pane pane-shop" data-pane="shop" aria-label="Shopkeeper phone">
+      <div class="phone">
+        <div class="phone-head head-saathi">
+          <div class="avatar avatar-saathi" aria-hidden="true">₹</div>
+          <div class="head-text"><strong id="botName"></strong><small id="botOnline"></small></div>
+          <button class="head-btn" id="summaryBtn" type="button"></button>
+        </div>
+        <div class="chat" id="ownerChat" aria-live="polite"></div>
+        <div class="composer">
+          <button class="icon-btn" id="tapBtn" type="button" aria-label="Tap entry">⌨︎</button>
+          <input id="ownerInput" type="text" autocomplete="off" enterkeyhint="send">
+          <button class="icon-btn mic" id="micBtn" type="button" aria-label="Speak">🎙</button>
+          <button class="icon-btn send" id="sendBtn" type="button" aria-label="Send">➤</button>
+        </div>
+        <div class="sheet" id="tapSheet" hidden></div>
+      </div>
+    </section>
+
+    <!-- Ledger -->
+    <section class="pane pane-khata" data-pane="khata" aria-label="Ledger">
+      <div class="ledger" id="ledger"></div>
+    </section>
+
+    <!-- Customer phone -->
+    <section class="pane pane-cust" data-pane="cust" aria-label="Customer phone">
+      <div class="phone">
+        <div class="phone-head head-cust">
+          <div class="avatar avatar-shop" aria-hidden="true">G</div>
+          <div class="head-text"><strong id="custShopName"></strong><small id="custViewing"></small></div>
+          <label class="cust-pick"><span class="sr" id="pickLabel"></span><select id="custSelect"></select></label>
+        </div>
+        <div class="chat chat-cust" id="custChat" aria-live="polite"></div>
+        <div class="sheet" id="upiSheet" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Concept demo for Vyapar Sahayak × Jagriti, Case Union 4.0. The shop and customers are fictional.</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog id="aboutDlg">
+  <form method="dialog" class="about">
+    <h2>Hisaab Saathi <span lang="hi">· हिसाब साथी</span></h2>
+    <p class="about-lede">The first module of Vyapar Sahayak: it owns one daily job — recording and recovering <em>udhaar</em> (shop credit) — on WhatsApp, in the owner's language.</p>
+    <dl>
+      <dt>For whom</dt>
+      <dd>Kirana and general stores in Deoria town and block bazaars that sell on credit: a credit notebook at the counter, 25+ open accounts, daily sales of roughly ₹3,000–13,000, not GST-registered or on composition, UPI QR displayed.</dd>
+      <dt>Daily habit</dt>
+      <dd>Log each credit sale by voice or two taps. The customer gets a receipt (if they opted in). At 8 pm the owner gets today's credit, recoveries and who to remind.</dd>
+      <dt>Why it beats paper</dt>
+      <dd>Day-one notebook scan by a Sakhi; dispute-proof receipts; statements in the customer's own language, sent from the owner's own WhatsApp; UPI link straight to the owner — Hisaab Saathi never holds money.</dd>
+      <dt>Not in version one</dt>
+      <dd>Inventory, billing, GST, loans and mentor access. Each is added only after the step before it proves itself.</dd>
+      <dt>Who pays</dt>
+      <dd>The owner: ₹99 a month, charged only in months with ₹990+ tracked recovery (fee stays under 10% of what came back). CSR funds one-time onboarding of women-run and rural shops.</dd>
+      <dt>How it is tested</dt>
+      <dd>60 shops, two arms (assisted Khatabook vs a hand-run Hisaab Saathi on WhatsApp), 60 days, no code. Build if at least 30% of shops are active on 20 of 28 days <em>and</em> pay; kill below 15%.</dd>
+      <dt>About this demo</dt>
+      <dd>All data is fictional. Bhojpuri, Awadhi and Urdu copy is a working draft for native-speaker review. Voice uses the browser's Hindi, Urdu or English speech engine; Bhojpuri and Awadhi are understood through Hindi recognition plus dialect vocabulary. Works best in Chrome.</dd>
+    </dl>
+    <button class="primary" value="close" id="aboutClose">Close</button>
+  </form>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
