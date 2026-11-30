@@ -248,7 +248,7 @@ function ledgerHTML() {
     </div>
     <div class="aging" role="img" aria-label="${esc(`${t.b0} ${fmt(st.b[0])}, ${t.b1} ${fmt(st.b[1])}, ${t.b2} ${fmt(st.b[2])}`)}">
       <span class="a0" style="width:${w[0]}%"></span><span class="a1" style="width:${w[1]}%"></span><span class="a2" style="width:${w[2]}%"></span></div>
-    <div class="aging-key" ${a}><span><i style="background:#8FB9A1"></i>${esc(t.b0)} ${fmt(st.b[0])}</span><span><i style="background:var(--haldi)"></i>${esc(t.b1)} ${fmt(st.b[1])}</span><span><i style="background:var(--ink-red)"></i>${esc(t.b2)} ${fmt(st.b[2])}</span></div>
+    <div class="aging-key" ${a}><span><i style="background:#F7C79A"></i>${esc(t.b0)} ${fmt(st.b[0])}</span><span><i style="background:var(--saffron)"></i>${esc(t.b1)} ${fmt(st.b[1])}</span><span><i style="background:var(--red)"></i>${esc(t.b2)} ${fmt(st.b[2])}</span></div>
     <div class="fee" ${a}>
       <div class="fee-top"><span>${esc(t.recovered)}</span><b>${fmt(S.recovered)}</b></div>
       <div class="meter"><span style="width:${feePct}%"></span><em></em></div>
@@ -310,9 +310,9 @@ function renderChrome() {
   const t = T(), L = S.lang;
   document.documentElement.lang = L === 'bho' || L === 'awa' ? 'hi' : L;
   $('tagline').textContent = t.tagline;
-  $('aboutBtn').innerHTML = `<span class="ic" aria-hidden="true">i</span><span class="tx">${esc(t.about)}</span>`;
+  $('aboutBtn').innerHTML = `<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="tx">${esc(t.about)}</span>`;
   $('aboutBtn').setAttribute('aria-label', t.about);
-  $('resetBtn').innerHTML = `<span class="ic" aria-hidden="true">↺</span><span class="tx">${esc(t.reset)}</span>`;
+  $('resetBtn').innerHTML = `<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4.5H8"/></svg></span><span class="tx">${esc(t.reset)}</span>`;
   $('resetBtn').setAttribute('aria-label', t.reset);
   $('aboutClose').textContent = t.close;
   $('langSwitch').innerHTML = Object.entries(LANGS).map(([k, v]) =>
